@@ -1,0 +1,36 @@
+privacy:
+  persist_media: false
+  allow_demographic_inference: false
+  allow_empathy_scoring: false
+
+pipeline:
+  direction_scope: outgoing_only
+  max_latency_ms: 333
+  queue_size: 3
+  allow_mock_fallback: true
+
+target:
+  width: 640
+  height: 480
+  fps: 30
+
+video:
+  renderer: personalive
+  fallback_renderer: mock
+  camera_index: 0
+  output_device: "OBS Virtual Camera"
+  reference_image: "assets/reference/neutral_avatar.png"
+  external_dir_env: "PERSONALIVE_DIR"
+  external_adapter_env: "ANTIBIAS_PERSONALIVE_ADAPTER"
+
+audio:
+  converter: seedvc
+  fallback_converter: privacy_tone
+  input_device: null
+  output_device: "BlackHole 2ch"
+  sample_rate: 48000
+  block_ms: 80
+  channels: 1
+  reference_voice: "assets/reference/neutral_voice.wav"
+  external_dir_env: "SEED_VC_DIR"
+  external_adapter_env: "ANTIBIAS_SEEDVC_ADAPTER"
